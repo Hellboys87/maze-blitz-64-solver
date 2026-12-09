@@ -148,23 +148,25 @@ def solve(data):
 
 
 def main():
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR") or "/input"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     in_path = None
     out_path = None
     try:
-        names = os.listdir("/input")
+        names = os.listdir(in_dir)
     except OSError:
         names = []
     for name in names:
         if name.endswith(".in"):
-            in_path = "/input/" + name
-            out_path = "/output/" + name[:-3] + ".out"
+            in_path = in_dir + "/" + name
+            out_path = out_dir + "/" + name[:-3] + ".out"
             break
     if in_path is None:
         sys.stdout.buffer.write(solve(sys.stdin.buffer.read()))
     else:
         with open(in_path, "rb") as f:
             data = f.read()
-        os.makedirs("/output", exist_ok=True)
+        os.makedirs(out_dir, exist_ok=True)
         with open(out_path, "wb") as f:
             f.write(solve(data))
 
